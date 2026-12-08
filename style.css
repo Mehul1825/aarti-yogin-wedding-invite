@@ -354,20 +354,21 @@ body::before {
 /* ---- Mute toggle ---- */
 .mute-btn {
   position: absolute; z-index: 30;
-  top: calc(env(safe-area-inset-top) + 2cqh);
-  right: max(3.5cqw, env(safe-area-inset-right));
-  width: max(40px, 5.4cqh); height: max(40px, 5.4cqh);
+  bottom: calc(env(safe-area-inset-bottom) + 13.5cqh);  /* above the bottom-right corner flourish, clear of the chevron & dots */
+  right: max(5cqw, env(safe-area-inset-right));
+  width: 34px; height: 34px;
   border-radius: 50%;
   display: grid; place-items: center;
   background: rgba(255, 251, 247, .72);
   border: 1px solid var(--glass-brd);
-  box-shadow: 0 4px 16px rgba(122, 28, 50, .18), 0 0 0 4px rgba(212, 175, 55, .12);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, .75), 0 3px 10px rgba(122, 28, 50, .2), 0 0 10px rgba(232, 190, 140, .35);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   opacity: 0; transform: scale(.6); pointer-events: none;
   transition: opacity .5s ease, transform .5s var(--ease-out);
 }
 .app.is-open .mute-btn.ready { opacity: 1; transform: none; pointer-events: auto; }
-.mute-btn svg { position: absolute; width: 52%; height: 52%; fill: none; stroke: var(--maroon); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.mute-btn::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }   /* 48px tap area */
+.mute-btn svg { position: absolute; width: 56%; height: 56%; fill: none; stroke: var(--maroon); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .mute-btn svg path:first-child { fill: var(--rose-gold); stroke: var(--maroon); }
 .mute-btn .ic-off { opacity: 0; }
 .mute-btn.muted .ic-on { opacity: 0; }
@@ -388,7 +389,7 @@ body::before {
 .s1 .slide-inner {
   justify-content: center; gap: 1cqh;
   padding-top: calc(env(safe-area-inset-top) + 7.5cqh);
-  padding-bottom: calc(env(safe-area-inset-bottom) + 17cqh);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 21cqh);
 }
 .s1 .mantras {
   position: absolute; left: 50%; width: 80cqw; margin: 0 0 0 -40cqw;
@@ -397,7 +398,7 @@ body::before {
 }
 .s1 .countdown {
   position: absolute; left: 50%; width: 64cqw; margin: 0 0 0 -32cqw;
-  bottom: calc(env(safe-area-inset-bottom) + 8.6cqh);
+  bottom: calc(env(safe-area-inset-bottom) + 12.6cqh);   /* +4cqh higher, clear of the frame & Ken Burns zoom */
 }
 .mantras {                          /* Left · Centre · Right on ONE line (script.js shrinks if needed) */
   display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: baseline; gap: .55em;
